@@ -45,7 +45,7 @@ p.sub{color:var(--muted);margin:0 0 20px}
   <iframe id="frame" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write"
     sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-pointer-lock allow-downloads"></iframe>
 </div>
-<div id="tap">Click wherever to enter fullscreen, I know it's a pain that it takes a moment. But in the end, it's worth it!</div>
+<div id="tap">Click wherever to enter fullscreen</div>
 
 <script>
 var drop = document.getElementById("drop");
