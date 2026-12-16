@@ -1,4 +1,4 @@
-// Cloudflare Worker: serves the HTML viewer
+// Cloudflare Worker serves the HTML viewer
 const HTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,30 +22,28 @@ p.sub{color:var(--muted);margin:0 0 20px}
 #note{color:var(--muted);font-size:.82rem;margin-top:16px;line-height:1.5}
 #stage{display:none;position:fixed;inset:0;background:#000;z-index:10}
 #stage iframe{width:100%;height:100%;border:0;display:block;background:#fff}
-#tap{display:none;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.75);color:#fff;align-items:center;justify-content:center;text-align:center;font-size:1.2rem;cursor:pointer;padding:20px}
 </style>
 </head>
 <body>
 <div id="upload">
 <main>
   <h1>HTML-viewer</h1>
-  <p class="sub">Upload an HTML file to view it in fullscreen.</p>
 
   <div id="drop" role="button" tabindex="0">
     <strong>Drag and drop a file here</strong>
-    <span>or click to select (.html, .htm)</span>
+    <span>or click to select</span>
   </div>
   <input id="file" type="file" accept=".html,.htm,text/html" hidden>
 
-  <p id="note">The file is only read in your browser and is not uploaded anywhere. While a file is open, it will go fullscreen and the browser will ask before closing the tab (for example with Ctrl+W). Reload the page (F5) to come back here. Everything must be embedded in the file, so separate CSS, JS, and image files do not work.</p>
+  <p id="note">The file is only read in your browser and is not uploaded anywhere. Everything must be embedded in one file, not in separate HTML, CSS & JS.</p>
+  <p id="note">Click <a href="https://alexswe.dpdns.org">here</a> to go back to the main site.</p>
 </main>
 </div>
 
 <div id="stage">
-  <iframe id="frame" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write"
+  <iframe id="frame" allow="autoplay; gamepad; clipboard-read; clipboard-write"
     sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-pointer-lock allow-downloads"></iframe>
 </div>
-<div id="tap">Click wherever to enter fullscreen</div>
 
 <script>
 var drop = document.getElementById("drop");
@@ -53,7 +51,6 @@ var input = document.getElementById("file");
 var upload = document.getElementById("upload");
 var stage = document.getElementById("stage");
 var frame = document.getElementById("frame");
-var tap = document.getElementById("tap");
 var active = false;
 
 drop.addEventListener("click", function(){ input.click(); });
@@ -73,37 +70,11 @@ window.addEventListener("beforeunload", function(e){
   if(active){ e.preventDefault(); e.returnValue = ""; }
 });
 
-function goFullscreen(){
-  var el = document.documentElement;
-  if(el.requestFullscreen && !document.fullscreenElement){
-    el.requestFullscreen().then(function(){
-      // Tries to capture keys in fullscreen (only supported by some browsers)
-      if(navigator.keyboard && navigator.keyboard.lock){
-        navigator.keyboard.lock(["KeyW","KeyT","KeyN","ControlLeft","ControlRight"]).catch(function(){});
-      }
-    }).catch(function(){});
-  }
-}
-
-document.addEventListener("fullscreenchange", function(){
-  if(!document.fullscreenElement && navigator.keyboard && navigator.keyboard.unlock){
-    navigator.keyboard.unlock();
-  }
-});
-
-// Fallback: if the browser did not allow automatic fullscreen, one click is enough
-tap.addEventListener("click", function(){
-  goFullscreen();
-  tap.style.display = "none";
-  frame.focus();
-});
-
 function openFile(f){
   if(!/\\.(html?|xhtml)$/i.test(f.name) && f.type !== "text/html"){
     alert(f.name + " is not an HTML file. Ugh...");
     return;
   }
-  goFullscreen();   // Must happen directly after the click
   var reader = new FileReader();
   reader.onload = function(){
     frame.srcdoc = reader.result;
@@ -113,7 +84,6 @@ function openFile(f){
     document.title = f.name;
     setTimeout(function(){
       frame.focus();
-      if(!document.fullscreenElement){ tap.style.display = "flex"; }
     }, 500);
   };
   reader.readAsText(f);
