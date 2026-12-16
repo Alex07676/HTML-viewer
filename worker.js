@@ -22,6 +22,7 @@ p.sub{color:var(--muted);margin:0 0 20px}
 #note{color:var(--muted);font-size:.82rem;margin-top:16px;line-height:1.5}
 #stage{display:none;position:fixed;inset:0;background:#000;z-index:10}
 #stage iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+a{color:#00bfff;text-decoration:none}
 </style>
 </head>
 <body>
