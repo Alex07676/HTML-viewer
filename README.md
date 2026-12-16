@@ -10,5 +10,5 @@ Upload HTML files and view them directly in your browser. Runs as a Cloudflare W
 Connect the repository in Cloudflare under Workers & Pages, or run `npx wrangler deploy`.
 
 ## Credit
-Made by https://github.com/alex07676
-And an AI, don't remember which.
+Made by <a href="https://github.com/alex07676">Alex07676</a>
+<br>And an AI, don't remember which.
